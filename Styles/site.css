@@ -1,36 +1,124 @@
-html{
-    background-color: #618282;
-}
-body{
-    max-width: 600px;
-    -webkit-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
-    box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
-}
-
-img.Background{
-    width:100%;
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f7f6fb;
+  background: #101018;
+  --muted: #bbb8cb;
+  --line: #353345;
+  --highlight: #d6fc80;
 }
 
-img.one{
-    content:url("../Images/one.jpeg")
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 65% 0, #232039, transparent 48rem);
 }
 
-img.two{
-    content:url("../Images/two.jpeg")
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--highlight); outline-offset: 5px; }
+
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
-img.three{
-    content:url("../Images/three.jpeg")
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: none;
+  border-radius: .45rem;
+  color: #161824;
+  background: var(--highlight);
+}
+.profile { font-size: .9rem; color: var(--muted); white-space: nowrap; }
+.profile:hover { color: var(--highlight); }
+
+.hero { padding-block: clamp(3rem, 7vw, 6.25rem) clamp(2.5rem, 5vw, 4.25rem); }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 7.25rem);
+  letter-spacing: -.055em;
+  line-height: .98;
+  font-weight: 850;
+}
+.hero h1 span { color: var(--highlight); }
+.hero p { margin: 1.35rem 0 0; max-width: 36rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.6; }
+
+.section-title { margin: 0 0 1rem; font-size: 1.2rem; letter-spacing: -.025em; }
+.featured-grid, .more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+
+.game {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #1b1a28;
+  transition: border-color .18s, transform .18s;
+}
+.game:hover { border-color: var(--accent); transform: translateY(-4px); }
+.rain { --accent: #a1edcb; --art-dark: #14363b; --art-light: #275f62; }
+.smack { --accent: #ffafaa; --art-dark: #411a2e; --art-light: #87404d; }
+.fruit { --accent: #ffd68f; --art-dark: #41271d; --art-light: #8b562e; }
+.simple { --accent: #d2baff; --art-dark: #2b234c; --art-light: #544989; }
+
+.game-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background-color: var(--art-dark);
+  background-image: radial-gradient(circle, #fff3 1px, transparent 1.5px), radial-gradient(ellipse at center, var(--art-light), transparent 70%);
+  background-size: 16px 16px, 100% 100%;
+  border-bottom: 1px solid var(--line);
+}
+.game-art img {
+  display: block;
+  width: clamp(3.75rem, 40%, 5.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 22%;
+  filter: drop-shadow(0 8px 12px #0007);
 }
 
-img.four{
-    content:url("../Images/four.jpeg")
+.game-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.05rem; }
+.game h3, .more h3 { margin: 0; font-size: 1.08rem; overflow-wrap: anywhere; }
+.game p, .more p { margin: .45rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.game p { margin-bottom: 1.25rem; }
+.play { display: inline-flex; gap: .45rem; margin-top: auto; color: var(--accent); font-weight: 700; font-size: .9rem; }
+
+.more { padding-block: 2.7rem 4rem; }
+.more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.more a {
+  position: relative;
+  display: block;
+  padding: 1rem 2.35rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #1b1a28;
 }
+.more a:hover { border-color: var(--highlight); }
+.more a span { position: absolute; top: 1rem; right: 1rem; color: var(--highlight); }
 
-img.five{
-    content:url("../Images/five.jpeg")
+@media (max-width: 60rem) {
+  .featured-grid, .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-
-
+@media (max-width: 33rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .featured-grid, .more-grid { grid-template-columns: 1fr; }
+  .game-art { aspect-ratio: 2.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game { transition: none; }
+  .game:hover { transform: none; }
+}

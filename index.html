@@ -1,23 +1,76 @@
-<!DOCTYPE html>
-<html lang="en-US">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="Styles/bootstrap.min.css">
-    <link rel="stylesheet" href="Styles/site.css">
-    <script src="Scripts/jquery.min.js"></script>
-    <script src="Scripts/popper.min.js"></script>
-    <script src="Scripts/bootstrap.min.js"></script>
-    <script src="Scripts/index.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Kyle Hunkler's browser games, including SimpleRainGames, SmackTown, Fruit Wars, and Simple Games.">
+  <meta name="theme-color" content="#101018">
+  <title>Kyle Hunkler’s Arcade</title>
+  <link rel="stylesheet" href="Styles/site.css">
 </head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Kyle Hunkler’s Arcade home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Kyle Hunkler’s Arcade</span>
+    </a>
+    <a class="profile" href="https://github.com/kjhunkler">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
 
-<body class="mx-auto">
-    <img class="Background one">
-    <img class="Background two">
-    <img class="Background three">
-    <img class="Background four">
-    <img class="Background five">
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Pick a game<span>.</span></h1>
+      <p>Puzzles, platform fighters, and mini games you can play right in your browser.</p>
+    </section>
+
+    <section aria-labelledby="featured-title">
+      <h2 id="featured-title" class="section-title">Featured games</h2>
+      <div class="featured-grid">
+        <a class="game rain" href="https://simpleraingames.com/">
+          <div class="game-art" aria-hidden="true"><img src="Images/games/simple-rain.svg" alt="" width="88" height="88"></div>
+          <div class="game-copy">
+            <h3>SimpleRainGames</h3>
+            <p>A quiet pond for tile puzzles, chess, and cooperative sudoku.</p>
+            <span class="play" aria-hidden="true">Play <span>↗</span></span>
+          </div>
+        </a>
+        <a class="game smack" href="https://smacktownarena.com/">
+          <div class="game-art" aria-hidden="true"><img src="Images/games/smacktown.png" alt="" width="88" height="88"></div>
+          <div class="game-copy">
+            <h3>SmackTown</h3>
+            <p>A multiplayer platform fighter. Send your friends a room code and jump into the arena.</p>
+            <span class="play" aria-hidden="true">Play <span>↗</span></span>
+          </div>
+        </a>
+        <a class="game fruit" href="https://kjhunkler.github.io/seven-cycle-chess/">
+          <div class="game-art" aria-hidden="true"><img src="Images/games/fruit-wars.png" alt="" width="88" height="88"></div>
+          <div class="game-copy">
+            <h3>Fruit Wars</h3>
+            <p>Build up your fruit army and outmaneuver your rivals in a strategy game with an online lobby.</p>
+            <span class="play" aria-hidden="true">Play <span>↗</span></span>
+          </div>
+        </a>
+        <a class="game simple" href="https://kjhunkler.github.io/Simple-Games/">
+          <div class="game-art" aria-hidden="true"><img src="Images/games/simple-games.svg" alt="" width="88" height="88"></div>
+          <div class="game-copy">
+            <h3>Simple Games</h3>
+            <p>A pocket arcade full of quick, touch-friendly mini games.</p>
+            <span class="play" aria-hidden="true">Play <span>↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title" class="section-title">More games</h2>
+      <div class="more-grid">
+        <a href="https://kjhunkler.github.io/bug-city/"><h3>Bug City</h3><p>Catch bugs and go fishing in a shared meadow.</p><span aria-hidden="true">↗</span></a>
+        <a href="https://kjhunkler.github.io/TowerDive/"><h3>TowerDive</h3><p>Build and defend a map in isometric tower defense.</p><span aria-hidden="true">↗</span></a>
+        <a href="https://kjhunkler.github.io/Letter-Defence/"><h3>Letter Castle</h3><p>A letter defense game.</p><span aria-hidden="true">↗</span></a>
+        <a href="https://kjhunkler.github.io/AverySpells/"><h3>Avery Spells</h3><p>Six spelling adventures for beginning readers.</p><span aria-hidden="true">↗</span></a>
+        <a href="https://kjhunkler.github.io/browserP2P/"><h3>ClasslessRPG</h3><p>A multiplayer role-playing game with join codes.</p><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
 </body>
-
 </html>
